@@ -1,0 +1,95 @@
+classDiagram
+
+    %% Classe base abstracta para todas as entidades
+    class BaseModel {
+        <<abstract>>
+        +int id
+        +datetime criado_em
+        +datetime actualizado_em
+        +to_dict() dict
+        +__repr__() str
+    }
+
+    %% Classe base abstracta para os repositórios
+    class AbstractRepository {
+        <<abstract>>
+        +adicionar(entidade) None
+        +buscar_por_id(id) BaseModel
+        +listar_todos() list
+        +actualizar(entidade) None
+        +remover(id) None
+    }
+
+    class Utilizador {
+        +str nome
+        +str email
+        +str password_hash
+        +str role
+        +verificar_password(senha) bool
+        +hash_password(senha) str
+    }
+
+    class Categoria {
+        +str nome
+        +str descricao
+    }
+
+    class Fornecedor {
+        +str nome
+        +str contacto
+        +str email
+        +str telefone
+    }
+
+    class Produto {
+        +str nome
+        +str descricao
+        +float preco
+        +int stock_atual
+        +int stock_minimo
+        +int categoria_id
+        +int fornecedor_id
+        +tem_stock_baixo() bool
+        +actualizar_stock(quantidade, tipo) None
+    }
+
+    class MovimentoStock {
+        +int produto_id
+        +str tipo
+        +int quantidade
+        +str observacao
+        +int utilizador_id
+    }
+
+    %% Repositórios concretos herdam de AbstractRepository
+    class UtilizadorRepository {
+        +buscar_por_email(email) Utilizador
+    }
+
+    class ProdutoRepository {
+        +buscar_por_categoria(categoria_id) list
+        +buscar_stock_baixo() list
+    }
+
+    class MovimentoRepository {
+        +buscar_por_produto(produto_id) list
+        +buscar_por_periodo(inicio, fim) list
+    }
+
+    %% Herança das entidades a partir de BaseModel
+    BaseModel <|-- Utilizador
+    BaseModel <|-- Categoria
+    BaseModel <|-- Fornecedor
+    BaseModel <|-- Produto
+    BaseModel <|-- MovimentoStock
+
+    %% Herança dos repositórios
+    AbstractRepository <|-- UtilizadorRepository
+    AbstractRepository <|-- ProdutoRepository
+    AbstractRepository <|-- MovimentoRepository
+
+    %% Relacionamentos entre entidades
+    Produto "N" --> "1" Categoria
+    Produto "N" --> "1" Fornecedor
+    MovimentoStock "N" --> "1" Produto
+    MovimentoStock "N" --> "1" Utilizador

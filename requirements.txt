@@ -1,0 +1,25 @@
+# Interface Gráfica
+customtkinter==5.2.2
+
+# Visualização de dados
+matplotlib==3.8.4
+plotly==5.22.0
+
+# Base de dados e ORM
+sqlalchemy==2.0.30
+
+# Machine Learning e Análise de Dados
+scikit-learn==1.4.2
+pandas==2.2.2
+numpy==1.26.4
+joblib==1.4.2
+
+# Testes e Qualidade
+pytest==8.2.0
+pytest-cov==5.0.0
+flake8==7.0.0
+pylint==3.2.0
+
+# Utilitários
+python-dotenv==1.0.1
+bcrypt==4.1.3

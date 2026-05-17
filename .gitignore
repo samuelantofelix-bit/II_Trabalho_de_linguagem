@@ -1,0 +1,29 @@
+# Ambiente virtual
+venv/
+env/
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+dist/
+build/
+
+# Base de dados
+database/*.db
+database/*.sqlite
+
+# VS Code
+.vscode/
+
+# Testes
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
